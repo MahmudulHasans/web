@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<title> Product Management Page </title>
+
+<head>
+    <h1> Product Management </h1>
+    <p> Calculate Total Price for 30 Days </p>
+</head>
+
+<form>
+
+    <label for="UnitPrice">Unit Price:</label>
+    <input type="text" id="UnitPrice" value="1000" readonly>
+
+    <br><br>
+
+    <label for="Days">Days:</label>
+    <input type="text" id="Days" value="30" readonly>
+
+    <br><br>
+
+    <label for="Quantity">Quantity per Day:</label>
+    <input type="number" id="quantity" name="QuantityPerDay" min="0" value="0">
+
+    <br><br>
+
+    <label for="Total">Total Price for 30 Days:</label>
+    <input type="text" id="totalPrice" name="TotalPrice" value="0" readonly>
+
+</form>
+
+<script>
+
+var price = 1000;
+var days = 30;
+
+document.getElementById("quantity").oninput = function()
+{
+    var qty = parseInt(this.value) || 0;
+
+    if(qty < 0)
+    {
+        alert("Quantity cannot be negative");
+        qty = 0;
+        this.value = 0;
+    }
+
+    var total = price * qty * days;
+
+    document.getElementById("totalPrice").value = total;
+
+    if(total > 1000)
+    {
+        alert("You are eligible for a gift coupon!");
+    }
+}
+
+</script>
+
+</html>
